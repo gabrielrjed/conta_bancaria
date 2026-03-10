@@ -1,9 +1,25 @@
 import readlinesync = require("readline-sync")
 import { colors } from "./scr/util/Colors";
+import { Conta } from "./scr/model/Conta";
+ 
 
 
 export function main(){
     let opcao: number;
+    const conta: Conta = new Conta(1, 123, 1, "Adriana", 10000);
+    conta.vizualizar();
+    conta.sacar(10500);
+    conta.vizualizar();
+    conta.depositar(5000);
+    conta.vizualizar();
+
+    const conta2: Conta = new Conta(2, 3030, 2, "Daisy", 20000)
+    conta2.vizualizar();
+    conta2.sacar(10500);
+    conta2.vizualizar();
+    conta2.depositar(5000);
+    conta2.vizualizar();
+
     while(true){
         console.log(colors.bg.black, colors.fg.yellow,)
         console.log("*****************************************************");
