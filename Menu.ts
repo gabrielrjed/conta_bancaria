@@ -3,38 +3,43 @@ import { colors } from "./scr/util/Colors";
 import { Conta } from "./scr/model/Conta";
 import { ContaCorrente } from "./scr/model/ContaCorrente";
 import { ContaPoupanca } from "./scr/model/ContaPoupanca";
+import { ContaController } from "./scr/Controller/ContaController";
  
 
 
 export function main(){
-    let opcao: number;
-    const conta: Conta = new Conta(1, 123, 1, "Adriana", 10000);
-    conta.visualizar();
-    conta.sacar(10500);
-    conta.visualizar();
-    conta.depositar(5000);
-    conta.visualizar();
+    let contas: ContaController = new ContaController();
+    let opcao, numero, agencia, tipo, saldo, limite, aniversario: number;
+    let titular: string;
+    const tiposContas = ["Conta Corrente", "Conta Poupança"];
+    
+    //const conta: Conta = new Conta(1, 123, 1, "Adriana", 10000);
+    //conta.visualizar();
+    //conta.sacar(10500);
+    //conta.visualizar();
+    //conta.depositar(5000);
+    //conta.visualizar();
 
-    const conta2: Conta = new Conta(2, 3030, 2, "Daisy", 20000)
-    conta2.visualizar();
-    conta2.sacar(10500);
-    conta2.visualizar();
-    conta2.depositar(5000);
-    conta2.visualizar();
+    //const conta2: Conta = new Conta(2, 3030, 2, "Daisy", 20000)
+    //conta2.visualizar();
+    //conta2.sacar(10500);
+    //conta2.visualizar();
+    //conta2.depositar(5000);
+    //conta2.visualizar();
 
-    const contacorrente: ContaCorrente = new ContaCorrente(2, 123, 1, "Mariana", 15000, 1000);
-    contacorrente.visualizar();
-    contacorrente.sacar(2000);
-    contacorrente.visualizar();
-    contacorrente.depositar(1000);
-    contacorrente.visualizar();
+    //const contacorrente: ContaCorrente = new ContaCorrente(2, 123, 1, "Mariana", 15000, 1000);
+    //contacorrente.visualizar();
+    //contacorrente.sacar(2000);
+    //contacorrente.visualizar();
+    //contacorrente.depositar(1000);
+    //contacorrente.visualizar();
 
-    const contapoupanca: ContaPoupanca = new ContaPoupanca(3, 123, 2, "Victor", 1000, 10);
-    contapoupanca.visualizar();
-    contapoupanca.sacar(200);
-    contapoupanca.visualizar();
-    contapoupanca.depositar(1000);
-    contapoupanca.visualizar();
+    //const contapoupanca: ContaPoupanca = new ContaPoupanca(3, 123, 2, "Victor", 1000, 10);
+    //contapoupanca.visualizar();
+    //contapoupanca.sacar(200);
+    //contapoupanca.visualizar();
+    //contapoupanca.depositar(1000);
+    //contapoupanca.visualizar();
 
 
     while(true){
@@ -69,9 +74,38 @@ export function main(){
         }switch(opcao){
             case 1:
                 console.log(colors.fg.whitestrong,"\n\nCriar Conta\n\n", colors.reset,)
+                keyPress();
+                console.log("Digite o numero da agencia: ");
+                agencia = readlinesync.questionInt("");
+                console.log("Digite o nome do titular: ");
+                titular = readlinesync.question("");
+                console.log("Digite o tipo da conta: ");
+                tipo = readlinesync.keyInSelect(tiposContas, "", {cancel: false}) + 1;
+                console.log("Digite o saldo da conta: ");
+                saldo = readlinesync.questionFloat("");
+                
+                switch(tipo){
+                    case 1:
+                        console.log("Digite o limite da conta: ");
+                        limite = readlinesync.questionFloat("");
+                        contas.cadastrar(
+                            new ContaCorrente(contas.gerarNumero(), agencia, tipo, titular, saldo, limite)
+                        );
+                break;
+                    case 2:
+                        console.log("Digite o dia do aniversario da Conta Poupança: ");
+                        aniversario = readlinesync.questionInt("");
+                        contas.cadastrar(new ContaCorrente(contas.gerarNumero(), agencia, tipo, titular, saldo, aniversario));
+                        break;
+                }
+                
+
+                keyPress();
                 break;
             case 2: 
                 console.log(colors.fg.whitestrong,"\n\nListar todas as Contas\n\n", colors.reset,);
+                contas.listarTodas();
+                keyPress();
                 break;
             case 3:
                 console.log(colors.fg.whitestrong,"\n\nConsultar Dados da Conta - por Numero\n\n", colors.reset,);
