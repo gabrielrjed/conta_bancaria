@@ -60,7 +60,7 @@ public depositar(valor: number): void{
     this.saldo = this.saldo + valor;
 }
 
-public vizualizar(): void{
+public visualizar(): void{
     let tipo: string = "";
 
     switch(this._tipo){

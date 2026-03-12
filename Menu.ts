@@ -1,24 +1,41 @@
 import readlinesync = require("readline-sync")
 import { colors } from "./scr/util/Colors";
 import { Conta } from "./scr/model/Conta";
+import { ContaCorrente } from "./scr/model/ContaCorrente";
+import { ContaPoupanca } from "./scr/model/ContaPoupanca";
  
 
 
 export function main(){
     let opcao: number;
     const conta: Conta = new Conta(1, 123, 1, "Adriana", 10000);
-    conta.vizualizar();
+    conta.visualizar();
     conta.sacar(10500);
-    conta.vizualizar();
+    conta.visualizar();
     conta.depositar(5000);
-    conta.vizualizar();
+    conta.visualizar();
 
     const conta2: Conta = new Conta(2, 3030, 2, "Daisy", 20000)
-    conta2.vizualizar();
+    conta2.visualizar();
     conta2.sacar(10500);
-    conta2.vizualizar();
+    conta2.visualizar();
     conta2.depositar(5000);
-    conta2.vizualizar();
+    conta2.visualizar();
+
+    const contacorrente: ContaCorrente = new ContaCorrente(2, 123, 1, "Mariana", 15000, 1000);
+    contacorrente.visualizar();
+    contacorrente.sacar(2000);
+    contacorrente.visualizar();
+    contacorrente.depositar(1000);
+    contacorrente.visualizar();
+
+    const contapoupanca: ContaPoupanca = new ContaPoupanca(3, 123, 2, "Victor", 1000, 10);
+    contapoupanca.visualizar();
+    contapoupanca.sacar(200);
+    contapoupanca.visualizar();
+    contapoupanca.depositar(1000);
+    contapoupanca.visualizar();
+
 
     while(true){
         console.log(colors.bg.black, colors.fg.yellow,)
